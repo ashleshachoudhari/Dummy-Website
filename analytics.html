@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Try StreamFlix analytics practice events.">
+  <title>StreamFlix — Analytics Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "page_view", page_title: document.title, page_location: location.href });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRXD2HTB"></script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRXD2HTB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header>
+    <a class="logo" href="index.html" data-track-nav>STREAM<span>FLIX</span></a>
+    <nav aria-label="Main navigation">
+      <a href="shows.html" data-track-nav>Shows</a>
+      <a href="analytics.html" aria-current="page" data-track-nav>Analytics Lab</a>
+      <button class="secondary" type="button" data-event="login_click" data-method="email" data-placement="header">Sign in</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page-heading">
+      <div class="eyebrow">Event practice area</div>
+      <h1>Try analytics interactions</h1>
+      <p>Each interaction sends a custom event object to the Google Tag Manager dataLayer. Open DevTools to inspect the events.</p>
+    </section>
+    <section class="demo-panel">
+      <h2>Practice events</h2>
+      <p>These controls are demos only: no account is created, payment is taken, or video played.</p>
+      <div class="demo-controls">
+        <button class="green" type="button" data-event="subscription_plan_select" data-plan-name="premium" data-plan-price="9.99" data-currency="USD">Choose Premium</button>
+        <form id="searchForm" class="search-form">
+          <label class="sr-only" for="searchTerm">Search titles</label>
+          <input id="searchTerm" name="searchTerm" type="search" placeholder="Search a title" required>
+          <button class="secondary" type="submit">Search titles</button>
+        </form>
+        <button class="secondary" id="shareBtn" type="button">Share site</button>
+        <button class="secondary" type="button" data-event="playback_error" data-error-code="DEMO_001" data-error-message="Simulated playback failure" data-content-name="Demo title">Simulate playback error</button>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><div><div class="eyebrow">Keep exploring</div><h2>Browse the catalog</h2></div></div>
+      <a class="button" href="shows.html" data-track-nav>Explore shows</a>
+    </section>
+  </main>
+  <footer><span>StreamFlix Analytics Practice Lab · Demo only</span><span>No real accounts, video, or payments are used.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

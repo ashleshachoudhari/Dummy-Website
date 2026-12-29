@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamFlix demo title details.">
+  <title>StreamFlix — Title details</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    const titles = { "midnight-run": "Midnight Run", "wild-earth": "Wild Earth", "last-signal": "The Last Signal" };
+    const titleName = titles[new URLSearchParams(location.search).get("id")];
+    if (titleName) document.title = `StreamFlix — ${titleName}`;
+    window.dataLayer.push({ event: "page_view", page_title: document.title, page_location: location.href });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRXD2HTB"></script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRXD2HTB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header>
+    <a class="logo" href="index.html" data-track-nav>STREAM<span>FLIX</span></a>
+    <nav aria-label="Main navigation">
+      <a href="shows.html" data-track-nav>Shows</a>
+      <a href="analytics.html" data-track-nav>Analytics Lab</a>
+      <button class="secondary" type="button" data-event="login_click" data-method="email" data-placement="header">Sign in</button>
+    </nav>
+  </header>
+  <main id="titleContent"></main>
+  <footer><span>StreamFlix Analytics Practice Lab · Demo only</span><span>No real accounts, video, or payments are used.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
