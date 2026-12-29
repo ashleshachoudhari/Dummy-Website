@@ -1,19 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MRXD2HTB');
+  </script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="StreamFlix demo title details.">
   <title>StreamFlix — Title details</title>
   <link rel="stylesheet" href="styles.css">
   <script>
-    window.dataLayer = window.dataLayer || [];
     const titles = { "midnight-run": "Midnight Run", "wild-earth": "Wild Earth", "last-signal": "The Last Signal" };
     const titleName = titles[new URLSearchParams(location.search).get("id")];
     if (titleName) document.title = `StreamFlix — ${titleName}`;
     window.dataLayer.push({ event: "page_view", page_title: document.title, page_location: location.href });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRXD2HTB"></script>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRXD2HTB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
